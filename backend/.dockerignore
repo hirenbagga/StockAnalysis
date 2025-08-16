@@ -1,0 +1,15 @@
+# Ignore Python cache
+__pycache__/
+*.pyc
+
+# Ignore local virtual environment
+.venv/
+venv/
+env/
+
+# Ignore logs
+*.log
+
+# OS junk
+.DS_Store
+Thumbs.db

@@ -1,0 +1,7 @@
+# Ignore logs or local temp files
+*.log
+*.tmp
+
+# OS junk
+.DS_Store
+Thumbs.db

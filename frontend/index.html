@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Tiny Stock Dashboard</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <h1>Stock Price Dashboard</h1>
+    <input type="text" id="ticker" placeholder="Enter ticker (e.g., AAPL)">
+    <button onclick="fetchPrice()">Get Price</button>
+    <p id="price"></p>
+    <canvas id="chart" width="400" height="200"></canvas>
+
+    <script src="script.js"></script>
+</body>
+</html>

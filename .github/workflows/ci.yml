@@ -1,0 +1,36 @@
+name: CI/CD Pipeline
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  build-test-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install backend dependencies
+        run: pip install -r backend/requirements.txt
+
+      - name: Run backend tests
+        run: |
+            cd backend
+            pytest
+
+      - name: Build Docker images
+        run: docker-compose build
+
+      - name: Push backend Docker image
+        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/tiny-stock-backend ./backend && docker push ${{ secrets.DOCKERHUB_USERNAME }}/tiny-stock-backend
+
+      - name: Push frontend Docker image
+        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/tiny-stock-frontend ./frontend && docker push ${{ secrets.DOCKERHUB_USERNAME }}/tiny-stock-frontend
