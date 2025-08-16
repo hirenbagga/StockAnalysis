@@ -4,6 +4,7 @@ The current implementation pulls information from yfinance and displays a 30 day
 
 
 Here's the folder structure:
+```text
 StockAnalysis/
 │
 ├── backend/
@@ -25,3 +26,4 @@ StockAnalysis/
 └── .github/
     └── workflows/
         └── ci.yml
+```
